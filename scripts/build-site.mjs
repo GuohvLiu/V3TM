@@ -46,19 +46,5 @@ fs.cpSync(docsDist, siteDist, { recursive: true });
 ensureDir(path.join(siteDist, "demo-app"));
 fs.cpSync(appDist, path.join(siteDist, "demo-app"), { recursive: true });
 
-// Cloudflare Workers 的 _redirects 会先于静态资源匹配执行，兜底规则必须放在最后。
-// assets 与 vditor 先原样透传，避免脚本、样式和字体被兜底成 HTML。
-const redirectRules = [
-  `${routeRoot}favicon.svg ${routeRoot}favicon.svg 200`,
-  `${routeRoot}assets/* ${routeRoot}assets/:splat 200`,
-  `${routeRoot}vditor/* ${routeRoot}vditor/:splat 200`,
-  `${routeRoot}* ${routeRoot} 200`
-];
-
-fs.writeFileSync(
-  path.join(siteDist, "_redirects"),
-  `${redirectRules.join("\n")}\n`,
-  "utf8"
-);
-
+// 应用内深链由 Worker 回退到应用入口；静态资源保持原路径，不再经过 _redirects。
 console.log(`[site] 输出 ${siteDist}`);
