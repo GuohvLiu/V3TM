@@ -401,7 +401,7 @@ export const mockMenuData: MenuItems = [
         name: "menu.menu.about.githubPage",
         type: "MENU",
         menu_group: "",
-        path: "https://github.com/GooHvLiu/V3TM",
+        path: "https://github.com/GuohvLiu/V3TM",
         component: "",
         icon: "",
         permission: "about:githubPage:list",

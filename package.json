@@ -16,12 +16,12 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GooHvLiu/V3TM.git"
+    "url": "git+https://github.com/GuohvLiu/V3TM.git"
   },
   "bugs": {
-    "url": "https://github.com/GooHvLiu/V3TM/issues"
+    "url": "https://github.com/GuohvLiu/V3TM/issues"
   },
-  "homepage": "https://github.com/GooHvLiu/V3TM#readme",
+  "homepage": "https://github.com/GuohvLiu/V3TM#readme",
   "type": "module",
   "packageManager": "npm@10.9.8",
   "engines": {
