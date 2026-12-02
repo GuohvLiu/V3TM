@@ -5,17 +5,6 @@ import http from "node:http";
 const root = path.resolve(process.cwd(), "dist-site");
 const portArgIndex = process.argv.indexOf("--port");
 const port = Number(portArgIndex >= 0 ? process.argv[portArgIndex + 1] : 4180);
-const rawBase = process.env.SITE_BASE || "/";
-const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
-
-/** 部署在子路径时，把请求前缀剥离后再映射到 dist-site 根目录 */
-const stripBase = (pathname) => {
-  if (base === "/") return pathname;
-  const basePath = base.slice(0, -1);
-  if (pathname === basePath) return "/";
-  if (pathname.startsWith(base)) return `/${pathname.slice(base.length)}`;
-  return pathname;
-};
 
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -47,7 +36,9 @@ const resolveFile = (pathname) => {
 };
 
 const pickFile = (pathname) => {
-  if (pathname === "/demo-app") return path.join(root, "demo-app", "index.html");
+  if (pathname === "/docs" || pathname === "/docs/") {
+    return path.join(root, "docs", "index.html");
+  }
   const target = resolveFile(pathname);
   if (!target) return null;
   if (fs.existsSync(target) && fs.statSync(target).isFile()) return target;
@@ -56,13 +47,16 @@ const pickFile = (pathname) => {
     if (fs.existsSync(index)) return index;
   }
   if (!path.extname(target) && fs.existsSync(`${target}.html`)) return `${target}.html`;
-  if (pathname.startsWith("/demo-app/")) return path.join(root, "demo-app", "index.html");
+  if (!pathname.startsWith("/docs/") && !path.extname(pathname)) {
+    return path.join(root, "index.html");
+  }
   return null;
 };
 
 http
   .createServer((req, res) => {
-    const file = pickFile(stripBase(req.url || "/"));
+    const pathname = new URL(req.url || "/", "http://localhost").pathname;
+    const file = pickFile(pathname);
     if (!file) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("Not found");

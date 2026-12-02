@@ -1,8 +1,8 @@
 <script setup>
-// 本地指向开发服务；线上回退到同站 demo-app 子路径，避免访客浏览器去连自己的 5173
+// 本地指向开发服务；线上指向站点根路径的应用入口，避免访客浏览器去连自己的 5173
 const demoUrl =
   import.meta.env.VITE_DEMO_APP_URL ||
-  (import.meta.env.DEV ? "http://localhost:5173" : `${import.meta.env.BASE_URL}demo-app/`);
+  (import.meta.env.DEV ? "http://localhost:5173" : "/");
 </script>
 
 # 在线演示

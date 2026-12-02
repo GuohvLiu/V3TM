@@ -1,8 +1,8 @@
 <script setup>
-// Points at the dev server locally; falls back to the demo-app sub-path in production so visitors do not hit their own 5173
+// Points at the dev server locally; falls back to the app at the site root in production so visitors do not hit their own 5173
 const demoUrl =
   import.meta.env.VITE_DEMO_APP_URL ||
-  (import.meta.env.DEV ? "http://localhost:5173" : `${import.meta.env.BASE_URL}demo-app/`);
+  (import.meta.env.DEV ? "http://localhost:5173" : "/");
 </script>
 
 # Playground

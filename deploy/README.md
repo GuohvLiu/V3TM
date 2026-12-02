@@ -51,7 +51,7 @@ npm run site:build
 npx wrangler deploy
 ```
 
-Cloudflare Workers Builds 里 Build command 填 `npm run site:build`，Deploy command 填 `npx wrangler deploy`，Build variables 加 `NODE_VERSION=22`、`SITE_BASE=/`、`VITE_USE_MOCK=true`。`dist-site/_redirects` 负责 `/demo-app/*` 的深链回退。
+Cloudflare Workers Builds 里 Build command 填 `npm run site:build`，Deploy command 填 `npx wrangler deploy`，Build variables 加 `NODE_VERSION=22`、`DOCS_BASE=/docs/`、`VITE_USE_MOCK=true`。应用占站点根路径，文档在 `/docs/`；根路径未命中的页面由 `worker/index.js` 回退到应用入口。
 
 ## 注意
 

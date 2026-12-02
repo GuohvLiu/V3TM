@@ -17,7 +17,7 @@ if (!fs.existsSync(html)) {
 const source = fs.readFileSync(html, "utf8");
 const refs = new Set();
 for (const match of source.matchAll(/["'(]([^"'()]*?assets\/[^"'()]+)["')]/g)) {
-  refs.add(match[1].replace(/^\/+/, "").replace(/^demo-app\//, ""));
+  refs.add(match[1].replace(/^\/+/, ""));
 }
 
 const assets = [];
