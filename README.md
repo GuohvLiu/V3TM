@@ -6,7 +6,7 @@ Vue 3 + TypeScript + Vite 的中后台前端模板，内置动态路由、RBAC �
 
 [![version](https://img.shields.io/badge/version-0.2.0-blue.svg)](https://github.com/GuohvLiu/V3TM/releases)[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)[![ci](https://github.com/GuohvLiu/V3TM/actions/workflows/ci.yml/badge.svg)](https://github.com/GuohvLiu/V3TM/actions/workflows/ci.yml)[![docs](https://github.com/GuohvLiu/V3TM/actions/workflows/docs.yml/badge.svg)](https://github.com/GuohvLiu/V3TM/actions/workflows/docs.yml)[![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)](https://vuejs.org)[![Vite](https://img.shields.io/badge/Vite-8-646cff.svg)](https://vite.dev)[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6.svg)](https://www.typescriptlang.org)[![Element Plus](https://img.shields.io/badge/Element%20Plus-2.14-409eff.svg)](https://element-plus.org)[![Node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](https://nodejs.org)[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-在线文档：https://GuohvLiu.github.io/V3TM/ ｜ 在线演示：https://GuohvLiu.github.io/V3TM/demo-app/
+在线文档：https://v3tm.guohv.com/ ｜ 在线演示：https://v3tm.guohv.com/demo-app/
 
 ## 演示账号
 
@@ -197,7 +197,7 @@ Cloudflare Workers Builds 配置：
 - Root directory：`/`
 - Build variables：`NODE_VERSION=22`、`SITE_BASE=/`、`VITE_USE_MOCK=true`
 
-`dist-site/_redirects` 负责 `/demo-app/*` 的深链回退，`404.html` 由 `not_found_handling` 处理。绑定 `v3tm-demo.guohv.com` 后，文档在 `/`，演示在 `/demo-app/`。
+`dist-site/_redirects` 负责 `/demo-app/*` 的深链回退，`404.html` 由 `not_found_handling` 处理。绑定 `v3tm.guohv.com` 后，文档在 `/`，演示在 `/demo-app/`。
 
 ## 文档
 
