@@ -180,6 +180,24 @@ docker compose -f deploy/docker-compose.yml up -d --build
 
 起来后访问 `http://localhost:8080`。挂到子路径时，构建时传 `--build-arg VITE_APP_BASE=/v3tm/`；不用容器的话，把 `dist` 拷到静态目录，引用同一份 `nginx.conf` 即可。细节见 [deploy/README.md](deploy/README.md)。
 
+### Cloudflare Workers
+
+仓库根目录的 `wrangler.jsonc` 已把 `dist-site` 配成 Worker 静态资源。`npm run site:build` 会把文档站与 Mock 应用合并，`npx wrangler deploy` 直接发布。
+
+```bash
+npm run site:build
+npx wrangler deploy
+```
+
+Cloudflare Workers Builds 配置：
+
+- Build command：`npm run site:build`
+- Deploy command：`npx wrangler deploy`
+- Root directory：`/`
+- Build variables：`NODE_VERSION=22`、`SITE_BASE=/`、`VITE_USE_MOCK=true`
+
+`dist-site/_redirects` 负责 `/demo-app/*` 的深链回退，`404.html` 由 `not_found_handling` 处理。绑定 `v3tm.guohv.com` 后，文档在 `/`，演示在 `/demo-app/`。
+
 ## 文档
 
 - [在线组件文档](docs-site/index.md)：指南、14 个原子组件、4 个业务组件、间距令牌与断点，`npm run docs:dev` 本地打开

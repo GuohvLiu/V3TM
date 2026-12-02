@@ -180,6 +180,24 @@ docker compose -f deploy/docker-compose.yml up -d --build
 
 Then open `http://localhost:8080`. For a sub path, pass `--build-arg VITE_APP_BASE=/v3tm/` at build time. Without containers, copy `dist` to any static directory and include the same `nginx.conf`. Details in [deploy/README.md](deploy/README.md).
 
+### Cloudflare Workers
+
+`wrangler.jsonc` in the repository root serves `dist-site` as Worker static assets. `npm run site:build` merges the docs site and the Mock app, and `npx wrangler deploy` publishes the result.
+
+```bash
+npm run site:build
+npx wrangler deploy
+```
+
+Cloudflare Workers Builds settings:
+
+- Build command: `npm run site:build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`
+- Build variables: `NODE_VERSION=22`, `SITE_BASE=/`, `VITE_USE_MOCK=true`
+
+`dist-site/_redirects` handles deep links under `/demo-app/*`, while `404.html` is served through `not_found_handling`. With `v3tm.guohv.com`, the docs live at `/` and the demo at `/demo-app/`.
+
 ## Documentation
 
 - [Component docs](docs-site/index.md): guide, 14 common components, 4 business components, spacing tokens and breakpoints

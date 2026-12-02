@@ -36,6 +36,7 @@
     "dev": "vite --open --host",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview",
+    "deploy": "wrangler deploy",
     "docs:dev": "vitepress dev docs-site --host",
     "docs:build": "vitepress build docs-site",
     "docs:preview": "vitepress preview docs-site",
@@ -114,7 +115,8 @@
     "vite": "^8.3.8",
     "vitepress": "^1.6.4",
     "vitest": "^5.0.3",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.3.14",
+    "wrangler": "^4.170.0"
   },
   "overrides": {
     "@conventional-changelog/git-client": "2.6.0",
