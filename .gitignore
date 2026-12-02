@@ -64,3 +64,4 @@ desktop.ini
 # 其它本地缓存
 *.local
 .eslintcache
+.wrangler
