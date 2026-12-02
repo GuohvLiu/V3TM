@@ -191,12 +191,13 @@ npx wrangler deploy
 
 Cloudflare Workers Builds settings:
 
+- Worker name: `v3tm-demo`
 - Build command: `npm run site:build`
 - Deploy command: `npx wrangler deploy`
 - Root directory: `/`
 - Build variables: `NODE_VERSION=22`, `SITE_BASE=/`, `VITE_USE_MOCK=true`
 
-`dist-site/_redirects` handles deep links under `/demo-app/*`, while `404.html` is served through `not_found_handling`. With `v3tm.guohv.com`, the docs live at `/` and the demo at `/demo-app/`.
+`dist-site/_redirects` handles deep links under `/demo-app/*`, while `404.html` is served through `not_found_handling`. With `v3tm-demo.guohv.com`, the docs live at `/` and the demo at `/demo-app/`.
 
 ## Documentation
 
