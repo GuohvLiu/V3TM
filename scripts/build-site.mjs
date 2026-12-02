@@ -46,10 +46,11 @@ fs.cpSync(docsDist, siteDist, { recursive: true });
 ensureDir(path.join(siteDist, "demo-app"));
 fs.cpSync(appDist, path.join(siteDist, "demo-app"), { recursive: true });
 
-// Cloudflare Pages 与 Netlify 读取该文件；应用内路由回退到自身入口
+// Cloudflare Workers 读取该文件；目标写目录而不是 index.html，
+// 避免 HTML 规范化把 index.html 重定向成目录后再次命中本规则
 fs.writeFileSync(
   path.join(siteDist, "_redirects"),
-  `${routeRoot}* ${routeRoot}index.html 200\n`,
+  `${routeRoot}* ${routeRoot} 200\n`,
   "utf8"
 );
 
