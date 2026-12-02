@@ -217,6 +217,6 @@ Cloudflare Workers Builds 配置：
 
 ## 许可证
 
-本项目采用 [Apache License 2.0](LICENSE)。`package.json` 的 `license` 已同步为 `Apache-2.0`，版权声明为 `Copyright 2026 GooHv`。
+本项目采用 [Apache License 2.0](LICENSE)。`package.json` 的 `license` 已同步为 `Apache-2.0`，版权声明为 `Copyright 2026 GuohvLiu`。
 
 依赖包各自遵循其开源许可证，使用前请单独核查。

@@ -217,6 +217,6 @@ Run `npm run verify` before opening a pull request; also run `npm run test:e2e` 
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE); `package.json` declares `Apache-2.0`, copyright `Copyright 2026 GooHv`.
+Apache License 2.0. See [LICENSE](LICENSE); `package.json` declares `Apache-2.0`, copyright `Copyright 2026 GuohvLiu`.
 
 Third-party packages keep their own licenses; check them individually before use.
