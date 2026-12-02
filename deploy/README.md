@@ -42,6 +42,17 @@ server {
 
 容器内置 `HEALTHCHECK` 打 `/healthz`，返回 `ok`。K8s 或别的编排系统可以把它当就绪探针，路径不需要鉴权。
 
+## Cloudflare Workers
+
+整站部署走根目录的 `wrangler.jsonc`，静态资源目录是 `dist-site`：
+
+```bash
+npm run site:build
+npx wrangler deploy
+```
+
+Cloudflare Workers Builds 里 Build command 填 `npm run site:build`，Deploy command 填 `npx wrangler deploy`，Build variables 加 `NODE_VERSION=22`、`SITE_BASE=/`、`VITE_USE_MOCK=true`。`dist-site/_redirects` 负责 `/demo-app/*` 的深链回退。
+
 ## 注意
 
 - 别把 `dist` 与 `docs-site/.vitepress/dist` 混在一起部署，后者是文档站，两者 base 不同。

@@ -12,16 +12,16 @@
     "rbac",
     "i18n"
   ],
-  "author": "GooHv",
+  "author": "GuohvLiu",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GooHvLiu/V3TM.git"
+    "url": "git+https://github.com/GuohvLiu/V3TM.git"
   },
   "bugs": {
-    "url": "https://github.com/GooHvLiu/V3TM/issues"
+    "url": "https://github.com/GuohvLiu/V3TM/issues"
   },
-  "homepage": "https://github.com/GooHvLiu/V3TM#readme",
+  "homepage": "https://github.com/GuohvLiu/V3TM#readme",
   "type": "module",
   "packageManager": "npm@10.9.8",
   "engines": {
@@ -36,6 +36,7 @@
     "dev": "vite --open --host",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview",
+    "deploy": "wrangler deploy",
     "docs:dev": "vitepress dev docs-site --host",
     "docs:build": "vitepress build docs-site",
     "docs:preview": "vitepress preview docs-site",
@@ -114,7 +115,8 @@
     "vite": "^8.3.8",
     "vitepress": "^1.6.4",
     "vitest": "^5.0.3",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.3.14",
+    "wrangler": "^4.170.0"
   },
   "overrides": {
     "@conventional-changelog/git-client": "2.6.0",

@@ -73,7 +73,7 @@ docs-site/
 
 `docs-site/.vitepress/dist` 是纯静态产物，丢给 Nginx、Vercel、GitHub Pages 都能跑。部署在子路径时用环境变量 `DOCS_BASE` 传前缀，例如 `DOCS_BASE=/V3TM/ npm run docs:build`；不传就挂在根路径。
 
-`.github/workflows/docs.yml` 把文档站与 Mock 应用一起发到 Pages，基址按仓库名自动取。首次发布前，到仓库 Settings → Pages 把 Source 选成 GitHub Actions。
+`.github/workflows/docs.yml` 是旧的 Pages 发布路径，把文档站与 Mock 应用一起发到 Pages，基址按仓库名自动取。当前整站走 Cloudflare Workers：根目录 `npm run site:build` 生成 `dist-site`，再 `npx wrangler deploy`，配置见根目录 `wrangler.jsonc` 与 README。
 
 ## 内容口径
 
