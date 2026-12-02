@@ -6,7 +6,7 @@ An admin front-end template built with Vue 3, TypeScript and Vite. It ships dyna
 
 [![version](https://img.shields.io/badge/version-0.2.0-blue.svg)](https://github.com/GuohvLiu/V3TM/releases)[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)[![ci](https://github.com/GuohvLiu/V3TM/actions/workflows/ci.yml/badge.svg)](https://github.com/GuohvLiu/V3TM/actions/workflows/ci.yml)[![docs](https://github.com/GuohvLiu/V3TM/actions/workflows/docs.yml/badge.svg)](https://github.com/GuohvLiu/V3TM/actions/workflows/docs.yml)[![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)](https://vuejs.org)[![Vite](https://img.shields.io/badge/Vite-8-646cff.svg)](https://vite.dev)[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6.svg)](https://www.typescriptlang.org)[![Element Plus](https://img.shields.io/badge/Element%20Plus-2.14-409eff.svg)](https://element-plus.org)[![Node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](https://nodejs.org)[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Documentation: https://v3tm.guohv.com/ · Live demo: https://v3tm.guohv.com/demo-app/
+Live demo: https://v3tm.guohv.com/ · Documentation: https://v3tm.guohv.com/docs/
 
 ## Demo account
 
@@ -69,7 +69,7 @@ npm run site:build
 npm run site:preview -- --port 4180
 ```
 
-`site:build` builds the app in mock mode, mounts it under `demo-app/`, and merges everything into `dist-site/`, ready to upload to any static host.
+`site:build` builds the app in mock mode at the site root and builds the docs site into `docs/`, merging everything into `dist-site/`, ready to upload to any static host. Opening `/` lands on the app login page; `/docs/` holds the component documentation.
 
 ## What is included
 
@@ -195,9 +195,9 @@ Cloudflare Workers Builds settings:
 - Build command: `npm run site:build`
 - Deploy command: `npx wrangler deploy`
 - Root directory: `/`
-- Build variables: `NODE_VERSION=22`, `SITE_BASE=/`, `VITE_USE_MOCK=true`
+- Build variables: `NODE_VERSION=22`, `DOCS_BASE=/docs/`, `VITE_USE_MOCK=true`
 
-`dist-site/_redirects` handles deep links under `/demo-app/*`, while `404.html` is served through `not_found_handling`. With `v3tm.guohv.com`, the docs live at `/` and the demo at `/demo-app/`.
+The app owns the site root and the docs site lives under `/docs/`. `worker/index.js` handles app deep-link fallback outside `/docs/`, while legacy `/demo-app/*` URLs redirect to the root with 301; the root `404.html` is served through `not_found_handling`.
 
 ## Documentation
 

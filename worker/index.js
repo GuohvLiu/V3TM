@@ -1,11 +1,17 @@
-const APP_PREFIX = "/demo-app/";
+const DOCS_PREFIX = "/docs/";
+const LEGACY_DEMO_PREFIX = "/demo-app";
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const response = await env.ASSETS.fetch(request);
 
-    if (response.status !== 404 || !url.pathname.startsWith(APP_PREFIX)) {
+    if (url.pathname === LEGACY_DEMO_PREFIX || url.pathname.startsWith(`${LEGACY_DEMO_PREFIX}/`)) {
+      const legacyPath = url.pathname.replace(/^\/demo-app\/?/, "/");
+      return Response.redirect(new URL(`${legacyPath}${url.search}`, url), 301);
+    }
+
+    const response = await env.ASSETS.fetch(request);
+    if (response.status !== 404 || url.pathname.startsWith(DOCS_PREFIX)) {
       return response;
     }
 
@@ -14,7 +20,6 @@ export default {
       return response;
     }
 
-    const fallbackUrl = new URL(`${APP_PREFIX}index.html`, url);
-    return env.ASSETS.fetch(new Request(fallbackUrl, request));
+    return env.ASSETS.fetch(new Request(new URL("/index.html", url), request));
   }
 };

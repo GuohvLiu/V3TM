@@ -6,7 +6,7 @@ Vue 3 + TypeScript + Vite 的中后台前端模板，内置动态路由、RBAC �
 
 [![version](https://img.shields.io/badge/version-0.2.0-blue.svg)](https://github.com/GuohvLiu/V3TM/releases)[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)[![ci](https://github.com/GuohvLiu/V3TM/actions/workflows/ci.yml/badge.svg)](https://github.com/GuohvLiu/V3TM/actions/workflows/ci.yml)[![docs](https://github.com/GuohvLiu/V3TM/actions/workflows/docs.yml/badge.svg)](https://github.com/GuohvLiu/V3TM/actions/workflows/docs.yml)[![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)](https://vuejs.org)[![Vite](https://img.shields.io/badge/Vite-8-646cff.svg)](https://vite.dev)[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6.svg)](https://www.typescriptlang.org)[![Element Plus](https://img.shields.io/badge/Element%20Plus-2.14-409eff.svg)](https://element-plus.org)[![Node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](https://nodejs.org)[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-在线文档：https://v3tm.guohv.com/ ｜ 在线演示：https://v3tm.guohv.com/demo-app/
+在线演示：https://v3tm.guohv.com/ ｜ 在线文档：https://v3tm.guohv.com/docs/
 
 ## 演示账号
 
@@ -69,7 +69,7 @@ npm run site:build
 npm run site:preview -- --port 4180
 ```
 
-`site:build` 以 Mock 模式构建应用并挂到 `demo-app/` 子路径，产物合并到 `dist-site/`，可直接上传到静态站点服务。
+`site:build` 以 Mock 模式构建应用并直接放在站点根路径，文档站同时构建到 `docs/` 子目录，产物合并到 `dist-site/`，可直接上传到静态站点服务。访问 `/` 会进入应用登录页，访问 `/docs/` 查看组件文档。
 
 ## 能力矩阵
 
@@ -195,9 +195,9 @@ Cloudflare Workers Builds 配置：
 - Build command：`npm run site:build`
 - Deploy command：`npx wrangler deploy`
 - Root directory：`/`
-- Build variables：`NODE_VERSION=22`、`SITE_BASE=/`、`VITE_USE_MOCK=true`
+- Build variables：`NODE_VERSION=22`、`DOCS_BASE=/docs/`、`VITE_USE_MOCK=true`
 
-`dist-site/_redirects` 负责 `/demo-app/*` 的深链回退，`404.html` 由 `not_found_handling` 处理。绑定 `v3tm.guohv.com` 后，文档在 `/`，演示在 `/demo-app/`。
+应用占站点根路径，文档站挂在 `/docs/`。`worker/index.js` 在 `/docs/` 之外做应用深链回退，旧的 `/demo-app/*` 地址会 301 到根路径；根目录 `404.html` 由 `not_found_handling` 处理。
 
 ## 文档
 
