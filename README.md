@@ -191,13 +191,13 @@ npx wrangler deploy
 
 Cloudflare Workers Builds 配置：
 
-- Worker 名称：`v3tm-demo`
+- Worker 名称：`v3tm`
 - Build command：`npm run site:build`
 - Deploy command：`npx wrangler deploy`
 - Root directory：`/`
 - Build variables：`NODE_VERSION=22`、`SITE_BASE=/`、`VITE_USE_MOCK=true`
 
-`dist-site/_redirects` 负责 `/demo-app/*` 的深链回退，`404.html` 由 `not_found_handling` 处理。绑定 `v3tm-demo.guohv.com` 后，文档在 `/`，演示在 `/demo-app/`。
+`dist-site/_redirects` 负责 `/demo-app/*` 的深链回退，`404.html` 由 `not_found_handling` 处理。绑定 `v3tm.guohv.com` 后，文档在 `/`，演示在 `/demo-app/`。
 
 ## 文档
 
