@@ -6,7 +6,7 @@ An admin front-end template built with Vue 3, TypeScript and Vite. It ships dyna
 
 [![version](https://img.shields.io/badge/version-0.2.0-blue.svg)](https://github.com/GuohvLiu/V3TM/releases)[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)[![ci](https://github.com/GuohvLiu/V3TM/actions/workflows/ci.yml/badge.svg)](https://github.com/GuohvLiu/V3TM/actions/workflows/ci.yml)[![docs](https://github.com/GuohvLiu/V3TM/actions/workflows/docs.yml/badge.svg)](https://github.com/GuohvLiu/V3TM/actions/workflows/docs.yml)[![Vue](https://img.shields.io/badge/Vue-3.5-42b883.svg)](https://vuejs.org)[![Vite](https://img.shields.io/badge/Vite-8-646cff.svg)](https://vite.dev)[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6.svg)](https://www.typescriptlang.org)[![Element Plus](https://img.shields.io/badge/Element%20Plus-2.14-409eff.svg)](https://element-plus.org)[![Node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](https://nodejs.org)[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Documentation: https://GuohvLiu.github.io/V3TM/ · Live demo: https://GuohvLiu.github.io/V3TM/demo-app/
+Documentation: https://v3tm.guohv.com/ · Live demo: https://v3tm.guohv.com/demo-app/
 
 ## Demo account
 
@@ -197,7 +197,7 @@ Cloudflare Workers Builds settings:
 - Root directory: `/`
 - Build variables: `NODE_VERSION=22`, `SITE_BASE=/`, `VITE_USE_MOCK=true`
 
-`dist-site/_redirects` handles deep links under `/demo-app/*`, while `404.html` is served through `not_found_handling`. With `v3tm-demo.guohv.com`, the docs live at `/` and the demo at `/demo-app/`.
+`dist-site/_redirects` handles deep links under `/demo-app/*`, while `404.html` is served through `not_found_handling`. With `v3tm.guohv.com`, the docs live at `/` and the demo at `/demo-app/`.
 
 ## Documentation
 
