@@ -84,7 +84,7 @@
     "vditor": "^4.0.1",
     "vue": "^3.5.46",
     "vue-i18n": "^11.4.24",
-    "vue-router": "^5.5.3",
+    "vue-router": "^5.6.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -94,11 +94,11 @@
     "@commitlint/config-conventional": "^20.1.0",
     "@iconify-json/carbon": "^1.2.30",
     "@iconify-json/ep": "^1.2.4",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^24.19.4",
     "@types/nprogress": "^0.2.3",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitejs/plugin-vue": "^6.1.0",
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
